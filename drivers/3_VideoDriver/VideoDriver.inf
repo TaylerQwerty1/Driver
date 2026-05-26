@@ -1,0 +1,54 @@
+; VideoDriver.inf - Variant 3 (Graphics video card, KMDF demo)
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Display
+ClassGuid   = {4d36e968-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+CatalogFile = VideoDriver.cat
+DriverVer   =
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+VideoDriver.sys = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$
+
+[Standard.NT$ARCH$]
+%DeviceName% = VideoDriver_Install, Root\VideoDriver
+
+[VideoDriver_Install.NT]
+CopyFiles = VideoDriver_CopyFiles
+
+[VideoDriver_CopyFiles]
+VideoDriver.sys
+
+[VideoDriver_Install.NT.Services]
+AddService = VideoDriver, %SPSVCINST_ASSOCSERVICE%, VideoDriver_Service
+
+[VideoDriver_Service]
+DisplayName    = %ServiceName%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\VideoDriver.sys
+
+[VideoDriver_Install.NT.Wdf]
+KmdfService = VideoDriver, VideoDriver_KmdfCoinstaller
+
+[VideoDriver_KmdfCoinstaller]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName       = "Lab"
+DiskName               = "Video Driver Installation Disk"
+DeviceName             = "Generic KMDF Video Adapter (Variant 3)"
+ServiceName            = "VideoDriver service"

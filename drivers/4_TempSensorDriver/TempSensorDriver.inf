@@ -1,0 +1,54 @@
+; TempSensorDriver.inf - Variant 4 (Temperature sensor, KMDF demo)
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Sensor
+ClassGuid   = {5175D334-C371-4806-B3BA-71FD53C9258D}
+Provider    = %ManufacturerName%
+CatalogFile = TempSensorDriver.cat
+DriverVer   =
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+TempSensorDriver.sys = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$
+
+[Standard.NT$ARCH$]
+%DeviceName% = TempSensorDriver_Install, Root\TempSensorDriver
+
+[TempSensorDriver_Install.NT]
+CopyFiles = TempSensorDriver_CopyFiles
+
+[TempSensorDriver_CopyFiles]
+TempSensorDriver.sys
+
+[TempSensorDriver_Install.NT.Services]
+AddService = TempSensorDriver, %SPSVCINST_ASSOCSERVICE%, TempSensorDriver_Service
+
+[TempSensorDriver_Service]
+DisplayName    = %ServiceName%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\TempSensorDriver.sys
+
+[TempSensorDriver_Install.NT.Wdf]
+KmdfService = TempSensorDriver, TempSensorDriver_KmdfCoinstaller
+
+[TempSensorDriver_KmdfCoinstaller]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName       = "Lab"
+DiskName               = "Temperature Sensor Driver Installation Disk"
+DeviceName             = "Generic KMDF Temperature Sensor (Variant 4)"
+ServiceName            = "TempSensorDriver service"

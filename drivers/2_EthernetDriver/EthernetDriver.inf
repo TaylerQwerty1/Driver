@@ -1,0 +1,54 @@
+; EthernetDriver.inf - Variant 2 (Ethernet network adapter, KMDF demo)
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Net
+ClassGuid   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+CatalogFile = EthernetDriver.cat
+DriverVer   =
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+EthernetDriver.sys = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$
+
+[Standard.NT$ARCH$]
+%DeviceName% = EthernetDriver_Install, Root\EthernetDriver
+
+[EthernetDriver_Install.NT]
+CopyFiles = EthernetDriver_CopyFiles
+
+[EthernetDriver_CopyFiles]
+EthernetDriver.sys
+
+[EthernetDriver_Install.NT.Services]
+AddService = EthernetDriver, %SPSVCINST_ASSOCSERVICE%, EthernetDriver_Service
+
+[EthernetDriver_Service]
+DisplayName    = %ServiceName%
+ServiceType    = 1   ; SERVICE_KERNEL_DRIVER
+StartType      = 3   ; SERVICE_DEMAND_START
+ErrorControl   = 1   ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\EthernetDriver.sys
+
+[EthernetDriver_Install.NT.Wdf]
+KmdfService = EthernetDriver, EthernetDriver_KmdfCoinstaller
+
+[EthernetDriver_KmdfCoinstaller]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName       = "Lab"
+DiskName               = "Ethernet Driver Installation Disk"
+DeviceName             = "Generic KMDF Ethernet Adapter (Variant 2)"
+ServiceName            = "EthernetDriver service"

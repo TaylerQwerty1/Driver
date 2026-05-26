@@ -1,0 +1,54 @@
+; PrinterDriver.inf - Variant 5 (Printer, KMDF demo)
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Printer
+ClassGuid   = {4d36e979-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+CatalogFile = PrinterDriver.cat
+DriverVer   =
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+PrinterDriver.sys = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$
+
+[Standard.NT$ARCH$]
+%DeviceName% = PrinterDriver_Install, Root\PrinterDriver
+
+[PrinterDriver_Install.NT]
+CopyFiles = PrinterDriver_CopyFiles
+
+[PrinterDriver_CopyFiles]
+PrinterDriver.sys
+
+[PrinterDriver_Install.NT.Services]
+AddService = PrinterDriver, %SPSVCINST_ASSOCSERVICE%, PrinterDriver_Service
+
+[PrinterDriver_Service]
+DisplayName    = %ServiceName%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\PrinterDriver.sys
+
+[PrinterDriver_Install.NT.Wdf]
+KmdfService = PrinterDriver, PrinterDriver_KmdfCoinstaller
+
+[PrinterDriver_KmdfCoinstaller]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName       = "Lab"
+DiskName               = "Printer Driver Installation Disk"
+DeviceName             = "Generic KMDF Printer (Variant 5)"
+ServiceName            = "PrinterDriver service"
